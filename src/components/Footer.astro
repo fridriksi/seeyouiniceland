@@ -35,7 +35,7 @@ const kennitala = '480722-0510';
       />
       <a href={`mailto:${email}`}>{email}</a>
       <span>kt: {kennitala}</span>
-      <span>Website by <a href="https://hotsprings.is" rel="noopener">hotsprings.is</a></span>
+      <span class="credit">Web design <a href="https://hotsprings.is" rel="noopener">HotSprings</a></span>
     </div>
   </div>
 </footer>
@@ -83,6 +83,16 @@ const kennitala = '480722-0510';
     align-items: flex-start;
   }
   .contact a { color: var(--ground); }
+
+  /* Designer credit: present for anyone who looks, quiet for everyone else. */
+  .credit {
+    margin-top: 10px;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    opacity: 0.6;
+  }
+  .contact .credit a { text-decoration: none; }
+  .contact .credit a:hover { text-decoration: underline; }
 
   /* Ferðamálastofa licence badge — a fixed mark, so it keeps its own square proportions. */
   .badge {
