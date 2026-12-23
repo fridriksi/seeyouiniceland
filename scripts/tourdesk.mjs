@@ -10,6 +10,9 @@ import { dirname, join } from 'node:path';
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = 'https://api.tourdesk.io/api/v1.0';
+// TourDesk matches Origin/Referer against the Return URL in the Agent portal; see
+// functions/api/tourdesk.
+const SITE = 'https://www.seeyouiniceland.is';
 
 export function apiKey() {
   if (process.env.TOURDESK_API_KEY) return process.env.TOURDESK_API_KEY.trim();
@@ -27,6 +30,8 @@ export async function td(method, path, body) {
     headers: {
       ApiKey: apiKey(),
       Accept: 'application/json',
+      Origin: SITE,
+      Referer: `${SITE}/`,
       ...(body ? { 'Content-Type': 'application/json' } : {}),
     },
     ...(body ? { body: JSON.stringify(body) } : {}),

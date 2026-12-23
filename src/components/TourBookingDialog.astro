@@ -428,7 +428,9 @@
             isWidget: false,
             availabilityId: String(slot.activityAvailabilityId),
             pickup: false,
-            returnUrl: `${location.origin}/tours`,
+            // Must match the Return URL in the TourDesk Agent portal, so it is fixed to the
+            // main domain rather than whatever host (a preview) the page was served from.
+            returnUrl: 'https://www.seeyouiniceland.is/tours',
             priceCategories,
             ...(variant?.activityVariantId ? { variantId: String(variant.activityVariantId) } : {}),
           }),
