@@ -31,7 +31,7 @@ export async function td(method, path, body) {
       ApiKey: apiKey(),
       Accept: 'application/json',
       Origin: SITE,
-      Referer: `${SITE}/`,
+      Referer: `${SITE}/tours`,
       ...(body ? { 'Content-Type': 'application/json' } : {}),
     },
     ...(body ? { body: JSON.stringify(body) } : {}),

@@ -13,6 +13,7 @@ const TOURDESK = 'https://api.tourdesk.io/api/v1.0';
 // TourDesk checks every request against the Return URL set in the Agent portal (Portal ->
 // affiliate location -> Basic Settings -> Return URL). A browser would send Origin and Referer
 // itself; this proxy is a server, so it states them, the same on production and previews.
+// Referer is the portal's Return URL exactly (www.seeyouiniceland.is/tours).
 const SITE = 'https://www.seeyouiniceland.is';
 
 // Each entry: the method, a pattern for the path after /api/tourdesk/, and whether a body
@@ -58,7 +59,7 @@ export async function onRequest(context) {
 
   const init = {
     method: request.method,
-    headers: { ApiKey: key, Accept: 'application/json', Origin: SITE, Referer: `${SITE}/` },
+    headers: { ApiKey: key, Accept: 'application/json', Origin: SITE, Referer: `${SITE}/tours` },
   };
   if (rule.body) {
     init.headers['Content-Type'] = 'application/json';
